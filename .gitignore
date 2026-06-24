@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.*
+venv/
+.venv/
+venv.bak/
+# pip
+pip-wheel-metadata/
+*.egg-info/
+
+# C extensions
+*.so
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Mac, Linux
+.DS_Store
+.Trash-*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# build
+build/
+dist/
+
+# caches
+.cache/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Streamlit cache
+.streamlit/
+
+# local settings
+local_settings.py
+
+# logs
+*.log
+
+# Arduino build
+*.bin
+*.elf
+*.hex
+
+# Other
+coverage/
+*.db
+*** End Patch

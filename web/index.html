@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Energy Dashboard (WS)</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 16px; }
+    pre { background:#111; color:#0f0; padding:12px; border-radius:6px; }
+    #log { max-height: 60vh; overflow:auto; border:1px solid #ddd; padding:8px }
+    header { display:flex; gap:16px; align-items:center }
+    .metric { padding:8px 12px; border-radius:8px; background:#f5f5f5; margin-right:8px }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Energy Dashboard (WebSocket)</h1>
+    <div id="latest" style="display:flex"></div>
+  </header>
+  <section>
+    <h3>Live log</h3>
+    <div id="log"></div>
+  </section>
+  <script>
+    const log = document.getElementById('log');
+    const latest = document.getElementById('latest');
+
+    const wsProto = (location.protocol === 'https:') ? 'wss' : 'ws';
+    const wsUrl = wsProto + '://' + location.host + '/ws';
+    const ws = new WebSocket(wsUrl);
+
+    ws.onopen = () => {
+      const el = document.createElement('div'); el.textContent = 'Connected'; el.className='metric'; latest.appendChild(el);
+    }
+    ws.onmessage = (ev) => {
+      try {
+        const msg = JSON.parse(ev.data);
+        const d = msg.data || {};
+        const entry = document.createElement('div');
+        entry.style.padding='6px'; entry.style.borderBottom='1px solid #eee';
+        entry.textContent = JSON.stringify(d);
+        log.prepend(entry);
+
+        latest.innerHTML = '';
+        const keys = ['temperature','humidity','power','energy'];
+        keys.forEach(k => {
+          const v = d[k] === undefined ? '-' : d[k];
+          const el = document.createElement('div'); el.className='metric'; el.textContent = k+': '+v; latest.appendChild(el);
+        });
+      } catch(e) {
+        console.warn(e);
+      }
+    }
+    ws.onclose = () => {
+      const el = document.createElement('div'); el.textContent = 'Disconnected'; el.className='metric'; latest.appendChild(el);
+    }
+  </script>
+</body>
+</html>

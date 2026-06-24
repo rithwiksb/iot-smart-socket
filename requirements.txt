@@ -1,0 +1,9 @@
+streamlit>=1.36
+pandas>=2.2
+plotly>=5.22
+pyserial>=3.5
+google-generativeai>=0.7
+streamlit-autorefresh>=1.0.1
+fastapi>=0.95
+uvicorn>=0.22
+requests>=2.31
